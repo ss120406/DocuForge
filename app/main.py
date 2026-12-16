@@ -23,6 +23,7 @@ def health_check():
     }
 
 
+
 @app.post("/analyze")
 async def analyze_file(file: UploadFile = File(...)):
 
@@ -42,8 +43,6 @@ async def analyze_file(file: UploadFile = File(...)):
             detail="File must contain valid UTF-8 text"
         )
 
-    import ast
-
     try:
         endpoints = extract_endpoints_from_source(source_code)
 
@@ -52,39 +51,6 @@ async def analyze_file(file: UploadFile = File(...)):
             status_code=400,
             detail="Invalid Python syntax"
         )
-
-    endpoints = []
-
-    for node in ast.walk(syntax_tree):
-
-        if isinstance(node, ast.FunctionDef):
-
-            for decorator in node.decorator_list:
-
-                if not isinstance(decorator, ast.Call):
-                    continue
-
-                if not isinstance(decorator.func, ast.Attribute):
-                    continue
-
-                method = decorator.func.attr.upper()
-
-                if method not in ["GET", "POST", "PUT", "PATCH", "DELETE"]:
-                    continue
-
-                if len(decorator.args) == 0:
-                    continue
-
-                route = decorator.args[0]
-
-                if isinstance(route, ast.Constant):
-
-                    endpoints.append({
-                        "method": method,
-                        "path": route.value,
-                        "function": node.name,
-                        "description": ast.get_docstring(node)
-                    })
 
     return {
         "filename": file.filename,
