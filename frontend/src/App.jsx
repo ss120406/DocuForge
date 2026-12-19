@@ -6,7 +6,7 @@ import UploadPanel from "./components/UploadPanel";
 import ProjectList from "./components/ProjectList";
 import DocsView, { DocsSkeleton } from "./components/DocsView";
 
-const API_URL = import.meta.env.VITE_API_URL;
+const API_URL = import.meta.env.VITE_API_URL.replace(/\/+$/, "");
 
 // Safely read responses, including unexpected non-JSON responses
 async function readResponse(response) {
