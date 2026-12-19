@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/assets/banner.svg" alt="DocuForge: Automated API Documentation Generator" width="100%" />
+<img src="banner.svg" alt="DocuForge: Automated API Documentation Generator" width="100%" />
 
 <br />
 
