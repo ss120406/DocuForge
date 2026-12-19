@@ -22,6 +22,7 @@
 ![Analysis](https://img.shields.io/badge/analysis-static%20AST-2352FF?style=flat-square)
 
 <p>
+  <a href="#live-demo">Demo</a> ·
   <a href="#features">Features</a> ·
   <a href="#architecture">Architecture</a> ·
   <a href="#getting-started">Getting started</a> ·
@@ -38,6 +39,12 @@
 | A Python `.py` file | Python AST static analysis | Structured docs and a Markdown export | PostgreSQL |
 
 ---
+
+## Live Demo {#live-demo}
+
+**Try DocuForge:** https://docu-forge-six.vercel.app/
+
+Upload a Python FastAPI source file and generate structured API documentation automatically.
 
 ## The problem
 
@@ -198,7 +205,7 @@ flowchart LR
 
 ## API reference
 
-The backend exposes three endpoints. Interactive documentation for them is available through Swagger UI at `http://127.0.0.1:8000/docs` when the backend is running.
+The backend exposes three endpoints. Interactive documentation for the deployed backend is available through [Swagger UI](https://docuforge-backend-kvul.onrender.com/docs).
 
 | Method | Path | Description |
 |:---:|---|---|
@@ -279,7 +286,7 @@ Then create `backend/.env` and add your connection string:
 DATABASE_URL=postgresql+psycopg://postgres:YOUR_PASSWORD@localhost:5432/docuforge_db
 ```
 
-Replace `YOUR_PASSWORD` with your own PostgreSQL password.
+Replace `YOUR_PASSWORD` with your own PostgreSQL password. You can use any PostgreSQL database for local development; the deployed application uses Neon PostgreSQL.
 
 ### 3. Start the backend
 
@@ -332,13 +339,13 @@ DocuForge is an early version, and it is worth being clear about what it does no
 
 ## Roadmap
 
-These are planned improvements. **None of them are implemented yet.**
+The following improvements are planned.
 
 - [ ] Multi-file and full repository analysis
 - [ ] Improved static analysis and response type inference
 - [ ] OpenAPI JSON export
 - [ ] Docker containerisation
-- [ ] Cloud deployment
+- [x] Cloud deployment (Render, Vercel and Neon)
 
 ---
 
